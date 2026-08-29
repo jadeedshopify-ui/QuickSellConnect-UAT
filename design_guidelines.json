@@ -1,0 +1,145 @@
+{
+  "project_context": {
+    "app_name": "MSconnect",
+    "theme": "White & Golden",
+    "app_type": "B2B SaaS eCommerce listing management dashboard",
+    "design_archetype": "Luxury / Swiss High-Contrast Hybrid. Clean, stark white backgrounds providing breathing room, juxtaposed against data-dense grid structures. Metallic and muted gold accents highlight primary actions and AI enhancements, giving a premium, editorial feel without being glitzy."
+  },
+  "typography": {
+    "font_strategy": "The 'Old Money Tech' variant adapted for modern SaaS. Radical contrast between headings and body text.",
+    "headings": {
+      "family": "Cabinet Grotesk, sans-serif",
+      "weights": "Light (300) for large editorial stats, Bold (700) for standard card headers",
+      "tracking": "tracking-tight (-0.02em)",
+      "usage": "Used for all H1-H4 headings and major KPI numbers."
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "weights": "Regular (400) and Medium (500)",
+      "tracking": "tracking-normal",
+      "usage": "Data tables, descriptions, tab labels, and general UI text. Ensures crisp readability at small sizes."
+    },
+    "scales": {
+      "h1": "text-4xl sm:text-5xl",
+      "h2": "text-2xl sm:text-3xl",
+      "h3": "text-xl sm:text-2xl",
+      "h4": "text-lg sm:text-xl",
+      "body": "text-base",
+      "small_labels": "text-xs uppercase tracking-widest"
+    }
+  },
+  "colors": {
+    "background": {
+      "page": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "surface_hover": "#F4F4F5"
+    },
+    "text": {
+      "primary": "#18181B",
+      "secondary": "#52525B",
+      "muted": "#A1A1AA"
+    },
+    "brand_gold": {
+      "light": "#FDE68A",
+      "base": "#D4AF37",
+      "dark": "#927116",
+      "gradient": "bg-gradient-to-r from-[#D4AF37] to-[#B8860B]"
+    },
+    "status": {
+      "success": "#16A34A",
+      "error": "#DC2626",
+      "warning": "#EA580C",
+      "ai_highlight": "#FEF3C7"
+    },
+    "borders": {
+      "default": "#E4E4E7",
+      "focus": "#D4AF37"
+    },
+    "rules": [
+      "Never use pure black or pure gray; neutral colors must lean slightly warm (zinc) to complement the gold.",
+      "Limit the use of Gold to primary CTA buttons, active states (like the active tab), and AI-specific actions (e.g., Generate/Enhance buttons).",
+      "Use #FEF3C7 (amber-50) for highlighting AI-generated changes in the comparison diff view."
+    ]
+  },
+  "visual_enhancers": {
+    "borders": "1px crisp solid borders (border-zinc-200) for all cards and tables. Avoid heavy box-shadows.",
+    "shadows": "Minimal. Use shadow-sm for floating elements (dropdowns, toast) and shadow-[0_8px_30px_rgb(0,0,0,0.04)] for hovering interactive cards.",
+    "radius": "rounded-sm or rounded-md (2px to 6px) to maintain a structural, data-driven look. Avoid pill-shaped elements unless it's a primary CTA or badge.",
+    "surfaces": "Data cards must be solid white. Use 'Glassmorphism' strictly for sticky headers/navigation (backdrop-blur-xl bg-white/80)."
+  },
+  "grids": {
+    "dashboard_mode": "MODE B (High-Density Grid)",
+    "columns": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4",
+    "gap": "gap-6",
+    "behavior": "Every pixel must be utilized. Use h-full on children so they stretch. Widgets like 'Listing Health' or 'Marketplace Errors' should span 2 columns if containing complex charts."
+  },
+  "layouts": {
+    "spacing_system": "Generous Spacing (p-6 or p-8 inside cards). Maintain a rhythmic separation of sections using py-12.",
+    "navigation": "Sidebar or Topbar navigation must include the MSconnect logo in bold serif or sans, with active links marked by a subtle gold underline or 2px left-border.",
+    "header": "Sticky with backdrop blur. Contains contextual actions, breadcrumbs, and user profile.",
+    "alignment": "Left-align all data tables, form labels, and standard text. Center-align only zero-state empty screens or primary modal messages."
+  },
+  "component_patterns": {
+    "product_page_tabs": {
+      "structure": "3 Major Tabs: 'Original Seller Product', 'AI Enhanced Product', 'Marketplace Published Product'",
+      "styling": "Clean border-b-2. Active tab uses border-[#D4AF37] and text-zinc-900 font-bold. Inactive tabs are text-zinc-500 border-transparent.",
+      "behavior": "Switching tabs updates the data view below without page reload."
+    },
+    "comparison_view": {
+      "layout": "Side-by-side grid (Original vs AI Enhanced vs Published).",
+      "diff_highlighting": "Additions by AI: bg-amber-50 text-amber-900. Removals: strikethrough text-red-500. Consistent fields: standard text.",
+      "scrolling": "Synchronized vertical scrolling between comparison columns if possible."
+    },
+    "ai_actions_panel": {
+      "location": "Floating action bar at the bottom of the screen OR sticky right-hand sidebar on the product detail page.",
+      "buttons": "Primary action 'Enhance with AI' uses the Gold Gradient background (bg-gradient-to-r from-[#D4AF37] to-[#B8860B]) with white text and a subtle drop-shadow.",
+      "icons": "Use sparkle/magic-wand icons for AI actions (lucide-react: Sparkles)."
+    },
+    "metrics_widgets": {
+      "style": "Bento box style. Top row of KPI cards. Minimalist design: small uppercase overline title (text-xs text-zinc-500), large primary metric (text-4xl font-light text-zinc-900), and a small trend indicator (text-green-600)."
+    }
+  },
+  "motion": {
+    "hover_states": "Buttons and links should darken or lighten slightly. Cards should use -translate-y-px and a subtle shadow increase.",
+    "transitions": "Use specific properties: transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease. NO 'transition: all'.",
+    "loading": "Use skeleton loaders matching the white/zinc structure rather than generic spinners for data grids."
+  },
+  "accessibility": {
+    "contrast": "Ensure white text on gold backgrounds meets minimum 3:1 ratio for large text. Use dark text (#927116 or #18181B) on light gold if necessary.",
+    "data_testid": "MANDATORY. Every interactive element (buttons, tabs, form inputs, metric cards) must have a semantic, kebab-case data-testid attribute (e.g., data-testid='tab-ai-enhanced').",
+    "aria": "Include aria-labels for icon-only buttons (like the AI action quick-tools)."
+  },
+  "media": {
+    "icons_library": "lucide-react (clean, modern line icons).",
+    "images": [
+      {
+        "category": "E-commerce Product Examples (For listing tables/previews)",
+        "urls": [
+          "https://images.unsplash.com/photo-1632280071595-b13521457242?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjB3YXRjaCUyMHByb2R1Y3QlMjB3aGl0ZSUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzgzNzgzMTU2fDA&ixlib=rb-4.1.0&q=85",
+          "https://images.unsplash.com/photo-1471174569907-e911cbbd6d5f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwzfHxwcmVtaXVtJTIwaGVhZHBob25lcyUyMGZsYXQlMjBsYXl8ZW58MHx8fHwxNzgzNzgzMTU2fDA&ixlib=rb-4.1.0&q=85"
+        ],
+        "description": "High-end product photography to populate mock seller listings."
+      },
+      {
+        "category": "User Avatars",
+        "urls": [
+          "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBjb3Jwb3JhdGUlMjBhdmF0YXJ8ZW58MHx8fHwxNzgzNzgzMTU2fDA&ixlib=rb-4.1.0&q=85"
+        ],
+        "description": "Professional avatar for the top-right header profile."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Do NOT use HTML-based components for advanced user interactions. Use Shadcn components heavily customized to match the White & Gold premium theme.",
+    "Do NOT apply universal transition (`transition: all`). Target specific CSS properties instead.",
+    "Do NOT center align the app container. No `.App { text-align: center; }`.",
+    "Use generous spacing (p-6, p-8) to ensure the data-dense application remains breathable.",
+    "Never use generic AI emojis (🤖🧠). Use clean lucide-react icons (e.g., Sparkles) for AI actions.",
+    "Ensure all interactive components have `data-testid` properties mapped logically (e.g., `data-testid='btn-generate-ai'`).",
+    "For the comparison view, implement a robust side-by-side flex or grid layout that correctly highlights diffs.",
+    "Do not use fully transparent backgrounds for overlays, modals, or sticky headers. Ensure proper glassmorphism or solid backgrounds.",
+    "Use `sonner` for toast notifications located at `/app/src/components/ui/sonner.jsx` if using TS/JS wrappers.",
+    "Use standard HTML + Tailwind classes for main layout scaffolding, integrating Shadcn solely for complex primitives (Select, Dialog, Tabs)."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": "You tend to converge toward generic, 'on distribution' outputs. Avoid the 'AI slop' aesthetic. Create depth through layered design elements with z-index hierarchy. Ensure your UI doesn't look cramped by utilizing whitespace. Do not invent placeholder URLs for images; use the provided Unsplash URLs."
+}
